@@ -10,12 +10,24 @@ class KycVerification extends Model
 {
     use HasFactory, HasUuids;
 
+    protected $primaryKey = 'id';
+    public $incrementing = false;
+    protected $keyType = 'string';
+
     protected $fillable = [
         'user_id',
-        'status',
-        'document_type',
-        'document_url',
+        'id_type',
+        'id_number',
+        'id_front_path',
+        'id_back_path',
+        'selfie_path',
         'verified_at',
+        'status',
+    ];
+
+    protected $casts = [
+        'verified_at' => 'datetime',
+        'status' => 'string',
     ];
 
     public function user()

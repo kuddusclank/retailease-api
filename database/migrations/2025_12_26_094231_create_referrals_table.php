@@ -11,13 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('kyc_verifications', function (Blueprint $table) {
+        Schema::create('referrals', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
-            $table->enum('status', ['pending', 'verified', 'rejected'])->default('pending');
-            $table->string('document_type');
-            $table->string('document_url');
-            $table->timestamp('verified_at')->nullable();
+            $table->foreignId('referrer_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('referred_id')->constrained('users')->cascadeOnDelete();
+            $table->boolean('reward_applied')->default(false);
             $table->timestamps();
         });
     }
@@ -27,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('kyc_verifications');
+        Schema::dropIfExists('referrals');
     }
 };

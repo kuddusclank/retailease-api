@@ -13,12 +13,15 @@ return new class extends Migration
     {
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
-            $table->string('plan_id');
-            $table->enum('status', ['active', 'cancelled', 'expired'])->default('active');
+            $table->foreignUuid('store_id')->unique()->constrained('stores')->cascadeOnDelete();
+            $table->string('plan');
+            $table->integer('item_limit');
+            $table->bigInteger('amount_kobo');
+            $table->boolean('is_promo')->default(false);
+            $table->timestamp('promo_ends_at')->nullable();
             $table->timestamp('starts_at');
             $table->timestamp('ends_at');
-            $table->boolean('auto_renews')->default(true);
+            $table->enum('status', ['active', 'cancelled', 'expired'])->default('active');
             $table->timestamps();
         });
     }

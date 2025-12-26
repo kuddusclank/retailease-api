@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('deliveries', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('order_id')->constrained()->cascadeOnDelete();
-            $table->foreignUuid('delivery_partner_id')->constrained('users')->cascadeOnDelete();
-            $table->enum('status', ['pending', 'in_progress', 'delivered', 'failed'])->default('pending');
-            $table->timestamp('pickup_at')->nullable();
-            $table->timestamp('delivered_at')->nullable();
-            $table->string('tracking_code')->unique();
+            $table->foreignUuid('order_id')->unique()->constrained('orders')->cascadeOnDelete();
+            $table->foreignId('delivery_partner_id')->constrained('users')->cascadeOnDelete();
+            $table->bigInteger('delivery_fee_kobo');
+            $table->bigInteger('partner_earnings_kobo');
+            $table->bigInteger('platform_commission_kobo');
+            $table->enum('status', ['assigned', 'picked_up', 'delivered', 'failed'])->default('assigned');
+            $table->timestamp('completed_at')->nullable();
             $table->timestamps();
         });
     }

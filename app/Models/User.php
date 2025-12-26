@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Enums\UserRole;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasUuids;
+    use HasFactory, Notifiable;
+
+    protected $primaryKey = 'id';
+    public $incrementing = true;
 
     /**
      * The attributes that are mass assignable.
@@ -19,37 +20,45 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'phone_number',
+        'external_id',
         'role',
-        'is_active',
-        'last_login_at',
+        'phone',
+        'status',
+        'profile_picture_path',
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * Get the attributes that should be cast.
+     * The attributes that should be cast.
      *
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'is_active' => 'boolean',
+            'status' => 'string',
+            'role' => 'string',
         ];
     }
+
+    public function isRetailer(): bool
+    {
+        return $this->role === 'retailer';
+    }
+
+    public function isDeliveryPartner(): bool
+    {
+        return $this->role === 'delivery';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function kycVerification()
+    {
+        return $this->hasOne(KycVerification::class);
+    }
 }
+
 

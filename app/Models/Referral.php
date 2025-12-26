@@ -10,11 +10,18 @@ class Referral extends Model
 {
     use HasFactory, HasUuids;
 
+    protected $primaryKey = 'id';
+    public $incrementing = false;
+    protected $keyType = 'string';
+
     protected $fillable = [
         'referrer_id',
         'referred_id',
-        'status',
-        'reward_amount',
+        'reward_applied',
+    ];
+
+    protected $casts = [
+        'reward_applied' => 'boolean',
     ];
 
     public function referrer()

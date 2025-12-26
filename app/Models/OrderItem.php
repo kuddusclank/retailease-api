@@ -10,11 +10,15 @@ class OrderItem extends Model
 {
     use HasFactory, HasUuids;
 
+    protected $primaryKey = 'id';
+    public $incrementing = false;
+    protected $keyType = 'string';
+
     protected $fillable = [
         'order_id',
         'product_id',
         'quantity',
-        'price',
+        'unit_price_kobo',
     ];
 
     public function order()
@@ -26,5 +30,11 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    public function getUnitPriceNairaAttribute(): float
+    {
+        return $this->unit_price_kobo / 100;
+    }
 }
+
 

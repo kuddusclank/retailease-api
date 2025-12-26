@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->uuid('customer_id');
-            $table->foreignUuid('store_id')->constrained()->cascadeOnDelete();
-            $table->decimal('total_amount', 8, 2);
-            $table->enum('status', ['pending', 'processing', 'completed', 'cancelled'])->default('pending');
-            $table->string('shipping_address');
+            $table->foreignUuid('store_id')->constrained('stores')->cascadeOnDelete();
+            $table->uuid('customer_external_id');
+            $table->string('customer_phone');
+            $table->string('delivery_address');
+            $table->bigInteger('total_amount_kobo');
+            $table->bigInteger('delivery_fee_kobo');
+            $table->enum('status', ['pending', 'confirmed', 'delivered', 'cancelled'])->default('pending');
             $table->timestamp('placed_at');
             $table->timestamps();
         });
